@@ -9,6 +9,6 @@ import { signal } from '@angular/core';
 })
 export class Header {
   title= signal ('GESTION DES CONFÉRENCES')
-  title1= signal ('Conference App')
+  title1= signal ('卐卍')
   title2= signal ("Bienvenue sur votre espace utilisateur")
 }

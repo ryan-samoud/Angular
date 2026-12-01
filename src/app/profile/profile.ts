@@ -1,6 +1,5 @@
-import { Component, input, output } from '@angular/core';
-import { signal } from '@angular/core';
-import { User } from '../Model/user';
+import { Component, inject, signal } from '@angular/core';
+import { Userservice } from '../Service/userservice';
 
 @Component({
   selector: 'app-profile',
@@ -9,11 +8,11 @@ import { User } from '../Model/user';
   styleUrl: './profile.css',
 })
 export class Profile {
-  Userinfo =signal("Profil utilisateur");
-  
-  userFromParent = input<User>();
-  msg = output<String>();
-  sendmsg(){
-    this.msg.emit('hello');
+  service = inject(Userservice);
+  user = this.service.user;
+  Userinfo = signal('Profil utilisateur');
+
+  sendmsg() {
+    alert('hello');
   }
 }

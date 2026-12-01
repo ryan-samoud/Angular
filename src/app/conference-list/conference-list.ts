@@ -1,8 +1,9 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, inject } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../Model/conference';
 import { ConferenceDetails } from './conference-details/conference-details';
+import { Confservice } from '../Service/confservice';
 
 @Component({
   selector: 'app-conference-list',
@@ -11,39 +12,12 @@ import { ConferenceDetails } from './conference-details/conference-details';
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+  service = inject(Confservice)
   search = signal('');
   today = new Date();
   selected = signal<Conference | null>(null);
 
-  conferences = signal<Conference[]>([
-    {
-      id: 1,
-      title: 'Angular 21 Conference',
-      description: 'Les nouveautés d’Angular 21.',
-      date: new Date('2021-11-15'),
-      place: 'Tunis',
-      maxParticipants: 100,
-      nbParticipants: 75,
-    },
-    {
-      id: 2,
-      title: 'Signals Workshop',
-      description: 'Atelier pratique sur les signals.',
-      date: new Date('2027-11-30'),
-      place: 'Ariana',
-      maxParticipants: 50,
-      nbParticipants: 44,
-    },
-    {
-      id: 3,
-      title: 'Web Conference',
-      description: 'Les tendances du développement web.',
-      date: new Date('2027-11-20'),
-      place: 'Sousse',
-      maxParticipants: 80,
-      nbParticipants: 80,
-    },
-  ]);
+  conferences = this.service.conferences;
 
   filteredConferences = computed(() => {
     const term = this.search().trim().toLowerCase();
@@ -55,12 +29,6 @@ export class ConferenceList {
   }
 
   register(id: number): void {
-    this.conferences.update(list =>
-      list.map(c =>
-        c.id === id && c.nbParticipants < c.maxParticipants
-          ? { ...c, nbParticipants: c.nbParticipants + 1 }
-          : c
-      )
-    );
+    this.service.register(id);
   }
 }
